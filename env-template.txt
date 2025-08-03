@@ -1,0 +1,14 @@
+# Gemini API Key (from Google AI Studio)
+# Get your key from: https://makersuite.google.com/app/apikey
+GEMINI_API_KEY=your_gemini_api_key_here
+
+# Pinecone Configuration
+# Get your keys from: https://app.pinecone.io/
+PINECONE_API_KEY=your_pinecone_api_key_here
+PINECONE_ENVIRONMENT=us-east-1
+PINECONE_INDEX_NAME=your_index_name_here
+
+# Instructions:
+# 1. Copy this content to a new file called .env.local
+# 2. Replace the placeholder values with your actual API keys
+# 3. Make sure to keep .env.local in your .gitignore (it should already be there) 

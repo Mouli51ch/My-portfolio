@@ -1,0 +1,440 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 30% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 30% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 30% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 230 100% 65%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 230 25% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 25% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 266 100% 64%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 25% 14%;
+    --input: 230 25% 14%;
+    --ring: 230 100% 65%;
+
+    --terminal-green: 135 73% 55%;
+
+    --neon-blue: 230 100% 75%;
+    --neon-purple: 266 100% 75%;
+    --neon-cyan: 180 100% 75%;
+    --neon-pink: 330 100% 75%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image: radial-gradient(circle at 25% 25%, rgba(var(--primary), 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(var(--accent), 0.05) 0%, transparent 50%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/70;
+  }
+}
+
+@layer components {
+  .dev-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient-shift 10s ease infinite;
+    opacity: 0.9;
+  }
+
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-md border border-white/5 shadow-xl;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(var(--primary), 0.1), transparent);
+    transition: 0.5s;
+    pointer-events: none;
+  }
+
+  .glass-card:hover::before {
+    left: 100%;
+  }
+
+  .terminal-window {
+    @apply bg-black/80 border border-primary/30 rounded-lg overflow-hidden;
+    box-shadow: 0 0 15px rgba(var(--primary), 0.2);
+    position: relative;
+  }
+
+  .terminal-window::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  .terminal-header {
+    @apply bg-muted/80 px-3 py-1.5 flex items-center;
+  }
+
+  .terminal-dot {
+    @apply w-2.5 h-2.5 rounded-full mr-1.5;
+  }
+
+  .terminal-body {
+    @apply p-4 font-mono text-sm;
+  }
+
+  .code-comment {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .code-keyword {
+    color: hsl(var(--accent));
+  }
+
+  .code-string {
+    color: hsl(var(--terminal-green));
+  }
+
+  .code-function {
+    color: hsl(var(--primary));
+  }
+
+  .code-number {
+    color: hsl(45, 100%, 65%);
+  }
+
+  .terminal-text {
+    color: hsl(var(--terminal-green));
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+  }
+
+  .glow-effect {
+    position: relative;
+  }
+
+  .glow-effect::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 25px 2px rgba(var(--primary), 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .glow-effect:hover::after {
+    opacity: 1;
+  }
+
+  .neon-border {
+    position: relative;
+  }
+
+  .neon-border::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(
+      45deg,
+      hsl(var(--neon-blue)),
+      hsl(var(--neon-purple)),
+      hsl(var(--neon-cyan)),
+      hsl(var(--neon-pink))
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.7;
+    animation: border-rotate 4s linear infinite;
+  }
+
+  .neon-text {
+    text-shadow: 0 0 2px hsl(var(--primary)), 0 0 5px hsl(var(--primary) / 0.5);
+  }
+
+  .blockchain-grid {
+    background-image: linear-gradient(to right, rgba(var(--primary), 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(var(--primary), 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    position: relative;
+  }
+
+  .blockchain-grid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(var(--primary), 0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cyber-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+
+  .cyber-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+  }
+
+  .cyber-button:hover::before {
+    opacity: 1;
+  }
+
+  .cyber-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(var(--primary), 0.4);
+  }
+
+  .skill-progress {
+    position: relative;
+    height: 8px;
+    @apply bg-muted/30 rounded-full overflow-hidden backdrop-blur-sm;
+  }
+
+  .skill-progress-bar {
+    height: 100%;
+    @apply rounded-full transition-all duration-1000 ease-out;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    background-size: 200% auto;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .hexagon-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+
+  .hexagon {
+    position: relative;
+    width: 100%;
+    padding-bottom: 115%;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    transition: all 0.3s ease;
+  }
+
+  .hexagon:hover {
+    transform: translateY(-5px);
+  }
+
+  .hexagon-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes border-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    text-shadow: 0 0 2px hsl(var(--primary)), 0 0 4px hsl(var(--primary) / 0.5);
+  }
+  50% {
+    text-shadow: 0 0 3px hsl(var(--primary)), 0 0 7px hsl(var(--primary) / 0.5);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s infinite;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typewriter 2.5s steps(40, end) forwards;
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-500 {
+  animation-delay: 500ms;
+}
+

@@ -1,0 +1,49 @@
+Mouli Chakraborty
+Blockchain & Full-Stack Developer
+GitHub: https://github.com/Mouli51ch | LinkedIn: https://www.linkedin.com/in/mouli-chakraborty-9711681b8/ | Portfolio: https://satsfi.vercel.app/
+chakrabortymouli18@gmail.com | +91 8768644883
+
+Education:
+B.Tech, Computer Science & Engineering | Sister Nivedita University | 2022–2026
+SGPA: 8.56
+
+Summary:
+A creative and driven developer with a passion for decentralized technologies and a proven track record of building award-winning applications. A 4x hackathon winner with a strong foundation in blockchain, full-stack development, and privacy-preserving technologies.
+
+Technical Skills:
+- Blockchain: Solana, Ethereum, zk-Proofs, Solidity, Smart Contracts
+- Languages: Rust, C, C++, JavaScript, TypeScript
+- Web Stack: MERN (MongoDB, Express, React, Node.js), Next.js
+- Tools & Databases: Hardhat, GraphQL, SQL, Git
+
+Experience:
+Blockchain & Full-Stack Developer | Sister Nivedita University | 2022–Present
+- Develop and deploy high-performance Solana DApps (65K TPS) and full-stack MERN applications
+- Integrate advanced privacy features using zero-knowledge proofs (zk-proofs) and build anti-sybil mechanisms
+- Active contributor and hackathon winner within the Superteam Kolkata ecosystem
+
+Deployed Projects:
+
+1. Mintellect.xyz | Live Project
+   - Technologies: Blockchain, AI, Education Platform
+   - Features: Decentralized AI education platform
+   - Description: Award-winning decentralized AI education platform; winner at EduChain Semester 3
+
+2. SatsFi | Live Project
+   - Technologies: DeFi, Bitcoin Ecosystem
+   - Features: User-centric DeFi platform
+   - Description: User-centric DeFi platform focused on the Bitcoin ecosystem
+   - Live Site: https://satsfi.vercel.app/
+
+3. Prompt.fun | GitHub Repository
+   - Technologies: Open-source, LLM, Prompt Engineering
+   - Features: Platform for creating and sharing effective LLM prompts
+   - Description: Open-source platform for creating and sharing effective LLM prompts
+   - GitHub Repo: https://github.com/Mouli51ch/Prompt.fun
+
+Achievements & Leadership:
+- 4x Hackathon Winner:
+  - EduChain S3: Mintellect.xyz & Kuroro Desci Track Winner
+  - Hacker House Goa: Anon Adhar Track Winner
+  - Superteam x CoinDCX Grant Winner
+- President, GeeksforGeeks SNU Chapter 
