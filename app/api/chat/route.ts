@@ -91,7 +91,15 @@ export async function POST(request: NextRequest) {
     
     Your task is to answer the user's question based ONLY on the provided context from their resume.
     
-    IMPORTANT: When asked about projects, provide detailed information including:
+    IMPORTANT: Format your responses using markdown syntax:
+    - Use **bold** for emphasis and important terms
+    - Use ### for section headers
+    - Use bullet points (-) for lists
+    - Use \`code\` for technical terms and technologies
+    - Use [link text](URL) for clickable links to projects, GitHub repos, or external resources
+    - Use proper markdown formatting for better readability
+    
+    When asked about projects, provide detailed information including:
     - Project name and description
     - Technologies used
     - Key features implemented

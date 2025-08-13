@@ -77,19 +77,19 @@ export default function Nav() {
         isScrolled ? "bg-background/90 backdrop-blur-md shadow-md" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-3 sm:py-4">
           <Link
             href="#"
-            className="text-xl font-bold dev-gradient group flex items-center"
+            className="text-lg sm:text-xl font-bold dev-gradient group flex items-center"
             onClick={(e) => handleNavClick(e, "#")}
           >
-            <Code className="mr-2 h-5 w-5 text-primary group-hover:rotate-90 transition-transform duration-300" />
-            <span className="font-mono">Mouli.dev</span>
+            <Code className="mr-1.5 sm:mr-2 h-4 w-4 sm:h-5 sm:w-5 text-primary group-hover:rotate-90 transition-transform duration-300" />
+            <span className="font-mono text-sm sm:text-base">Mouli.dev</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -110,14 +110,14 @@ export default function Nav() {
               </Link>
             ))}
 
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3 xl:space-x-4">
               <Link
                 href="https://github.com/Mouli51ch"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                <Github className="h-5 w-5" />
+                <Github className="h-4 w-4 xl:h-5 xl:w-5" />
                 <span className="sr-only">GitHub</span>
               </Link>
               <Link
@@ -126,14 +126,14 @@ export default function Nav() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                <Linkedin className="h-5 w-5" />
+                <Linkedin className="h-4 w-4 xl:h-5 xl:w-5" />
                 <span className="sr-only">LinkedIn</span>
               </Link>
               <Link
                 href="mailto:m.chakrabortystudent24@gmail.com"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                <Mail className="h-5 w-5" />
+                <Mail className="h-4 w-4 xl:h-5 xl:w-5" />
                 <span className="sr-only">Email</span>
               </Link>
             </div>
@@ -142,7 +142,7 @@ export default function Nav() {
               asChild
               size="sm"
               variant="outline"
-              className="border-primary text-primary hover:bg-primary/10 cyber-button"
+              className="border-primary text-primary hover:bg-primary/10 cyber-button text-xs xl:text-sm"
             >
               <Link href="#contact" onClick={(e) => handleNavClick(e, "#contact")}>
                 Get in Touch <ChevronRight className="ml-1 h-3 w-3" />
@@ -152,23 +152,23 @@ export default function Nav() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-muted-foreground hover:text-primary transition-colors"
+            className="lg:hidden text-muted-foreground hover:text-primary transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMobileMenuOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-card/95 backdrop-blur-md border-t border-border/50 animate-fade-in">
-          <div className="px-4 pt-2 pb-6 space-y-4">
+        <div className="lg:hidden bg-card/95 backdrop-blur-md border-t border-border/50 animate-fade-in">
+          <div className="px-3 sm:px-4 pt-2 pb-6 space-y-3 sm:space-y-4">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className={`block py-2 text-base font-medium transition-colors ${
+                className={`block py-2 text-sm sm:text-base font-medium transition-colors ${
                   activeSection === item.href.replace("#", "")
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
@@ -179,14 +179,14 @@ export default function Nav() {
               </Link>
             ))}
 
-            <div className="flex items-center space-x-6 py-4">
+            <div className="flex items-center space-x-4 sm:space-x-6 py-3 sm:py-4">
               <Link
                 href="https://github.com/Mouli51ch"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                <Github className="h-5 w-5" />
+                <Github className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span className="sr-only">GitHub</span>
               </Link>
               <Link
@@ -195,19 +195,19 @@ export default function Nav() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                <Linkedin className="h-5 w-5" />
+                <Linkedin className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span className="sr-only">LinkedIn</span>
               </Link>
               <Link
                 href="mailto:m.chakrabortystudent24@gmail.com"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                <Mail className="h-5 w-5" />
+                <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span className="sr-only">Email</span>
               </Link>
             </div>
 
-            <Button asChild size="sm" className="w-full cyber-button">
+            <Button asChild size="sm" className="w-full cyber-button text-sm">
               <Link href="#contact" onClick={(e) => handleNavClick(e, "#contact")}>
                 Get in Touch <ChevronRight className="ml-1 h-3 w-3" />
               </Link>
